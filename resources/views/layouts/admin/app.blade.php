@@ -98,6 +98,16 @@
                     </ul>
                 </nav>
                 <!-- /.sidebar-menu -->
+                <!-- Sidebar Logout -->
+                <div class="sidebar-footer"
+                    style="padding: 10px 15px; border-top: 1px solid #dee2e6; margin-top: 10px;">
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-danger btn-sm btn-block">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                        </button>
+                    </form>
+                </div>
             </div>
             <!-- /.sidebar -->
         </aside>
@@ -131,7 +141,8 @@
             <div class="float-right d-none d-sm-inline">
                 Version 1.0.0
             </div>
-            <strong>Copyright &copy; {{ date('Y') }} Sistem Survey by Yogi Nugraha.</strong> All rights reserved.
+            <strong>Copyright &copy; {{ date('Y') }} Universitas Muhammadiyah Kuningan.</strong> All rights
+            reserved.
         </footer>
     </div>
     <!-- ./wrapper -->

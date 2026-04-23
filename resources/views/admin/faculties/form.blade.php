@@ -33,6 +33,12 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="short_name">Singkatan Fakultas</label>
+                    <input type="text" name="short_name" class="form-control" id="short_name" placeholder="Misal: FMIPA"
+                        value="{{ old('short_name', $faculty->short_name ?? '') }}" required>
+                </div>
+
+                <div class="form-group">
                     <label for="name">Nama Fakultas</label>
                     <input type="text" name="name" class="form-control" id="name"
                         placeholder="Misal: Fakultas MIPA" value="{{ old('name', $faculty->name ?? '') }}" required>

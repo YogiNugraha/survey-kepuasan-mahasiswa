@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('faculty_id')->constrained('faculties')->cascadeOnDelete();
             $table->string('code')->unique();
+            $table->string('short_name');
             $table->string('name');
             $table->timestamps();
         });

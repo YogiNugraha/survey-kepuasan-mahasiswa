@@ -24,6 +24,7 @@ class FacultyController extends Controller
     {
         $request->validate([
             'code' => 'required|unique:faculties,code',
+            'short_name' => 'required',
             'name' => 'required'
         ]);
 
@@ -41,6 +42,7 @@ class FacultyController extends Controller
     {
         $request->validate([
             'code' => 'required|unique:faculties,code,' . $faculty->id,
+            'short_name' => 'required',
             'name' => 'required'
         ]);
 

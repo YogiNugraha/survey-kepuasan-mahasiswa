@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class StudyProgram extends Model
 {
-    protected $fillable = ['faculty_id', 'code', 'name'];
+    protected $fillable = ['faculty_id', 'code', 'short_name', 'name'];
 
     public function faculty()
     {

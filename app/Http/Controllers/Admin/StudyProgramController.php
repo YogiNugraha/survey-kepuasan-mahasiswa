@@ -26,6 +26,7 @@ class StudyProgramController extends Controller
     {
         $request->validate([
             'faculty_id' => 'required|exists:faculties,id',
+            'short_name' => 'required',
             'code' => 'required|unique:study_programs,code',
             'name' => 'required'
         ]);
@@ -45,6 +46,7 @@ class StudyProgramController extends Controller
     {
         $request->validate([
             'faculty_id' => 'required|exists:faculties,id',
+            'short_name' => 'required',
             'code' => 'required|unique:study_programs,code,' . $studyProgram->id,
             'name' => 'required'
         ]);

@@ -187,7 +187,7 @@
                                                 }
                                             @endphp
                                             <option value="{{ $sp->id }}" {{ $isSelected ? 'selected' : '' }}>
-                                                {{ $sp->faculty->code }} - {{ $sp->name }}
+                                                {{ $sp->faculty->short_name }} - {{ $sp->name }}
                                             </option>
                                         @endforeach
                                     </select>

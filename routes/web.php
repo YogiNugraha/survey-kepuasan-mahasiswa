@@ -4,7 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::get('/dashboard', function () {
@@ -28,8 +28,13 @@ Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () 
     Route::resource('study-programs', \App\Http\Controllers\Admin\StudyProgramController::class);
     Route::get('/questionnaires/{questionnaire}/report', [\App\Http\Controllers\Admin\QuestionnaireController::class, 'report'])->name('questionnaires.report');
     Route::get('/questionnaires/{questionnaire}/export', [\App\Http\Controllers\Admin\QuestionnaireController::class, 'export'])->name('questionnaires.export');
+    Route::post('/questionnaires/{questionnaire}/import-responses', [\App\Http\Controllers\Admin\QuestionnaireController::class, 'importResponses'])->name('questionnaires.import-responses');
+    Route::post('/questionnaires/{questionnaire}/copy-from', [\App\Http\Controllers\Admin\QuestionnaireController::class, 'copyFrom'])->name('questionnaires.copy-from');
     Route::resource('questionnaires', \App\Http\Controllers\Admin\QuestionnaireController::class);
+
+
     Route::resource('question-segments', \App\Http\Controllers\Admin\QuestionSegmentController::class);
+    Route::post('/question-segments/{segment}/import-questions', [\App\Http\Controllers\Admin\QuestionController::class, 'import'])->name('questions.import');
     Route::resource('questions', \App\Http\Controllers\Admin\QuestionController::class);
 });
 

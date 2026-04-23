@@ -10,6 +10,8 @@ use App\Models\QuestionSegment;
 use App\Models\QuestionTarget;
 use App\Models\QuestionOption;
 use App\Models\StudyProgram;
+use App\Imports\QuestionsImport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class QuestionController extends Controller
 {
@@ -17,7 +19,9 @@ class QuestionController extends Controller
     {
         $segmentId = $request->query('segment_id');
         $segment = QuestionSegment::findOrFail($segmentId);
-        $questions = Question::where('segment_id', $segmentId)->orderBy('order', 'asc')->get();
+        $questions = Question::where('segment_id', $segmentId)
+            ->with(['options', 'targets.studyProgram'])
+            ->orderBy('order', 'asc')->get();
 
         return view('admin.questions.index', compact('segment', 'questions'));
     }
@@ -132,5 +136,40 @@ class QuestionController extends Controller
         $segmentId = $question->segment_id;
         $question->delete();
         return redirect()->route('admin.questions.index', ['segment_id' => $segmentId])->with('success', 'Pertanyaan berhasil dihapus.');
+    }
+
+    // ========================
+    // IMPORT FROM EXCEL
+    // ========================
+
+    public function import(Request $request, QuestionSegment $segment)
+    {
+        $request->validate([
+            'excel_file' => 'required|file|mimes:xlsx,xls,csv|max:5120',
+        ], [
+            'excel_file.required' => 'Silakan pilih file Excel terlebih dahulu.',
+            'excel_file.mimes'    => 'File harus berformat .xlsx, .xls, atau .csv.',
+            'excel_file.max'      => 'Ukuran file maksimal 5MB.',
+        ]);
+
+        try {
+            Excel::import(new QuestionsImport($segment->id), $request->file('excel_file'));
+            return redirect()
+                ->route('admin.questions.index', ['segment_id' => $segment->id])
+                ->with('success', 'Pertanyaan berhasil diimport dari Excel.');
+        } catch (\Maatwebsite\Excel\Validators\ValidationException $e) {
+            $failures = $e->failures();
+            $messages = [];
+            foreach ($failures as $failure) {
+                $messages[] = 'Baris ' . $failure->row() . ': ' . implode(', ', $failure->errors());
+            }
+            return redirect()
+                ->route('admin.questions.index', ['segment_id' => $segment->id])
+                ->with('error', 'Gagal import: ' . implode(' | ', $messages));
+        } catch (\Exception $e) {
+            return redirect()
+                ->route('admin.questions.index', ['segment_id' => $segment->id])
+                ->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
+        }
     }
 }

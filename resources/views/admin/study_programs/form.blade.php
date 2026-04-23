@@ -40,10 +40,18 @@
                     </select>
                 </div>
 
+
+
                 <div class="form-group">
                     <label for="code">Kode Program Studi</label>
                     <input type="text" name="code" class="form-control" id="code" placeholder="Misal: SI"
                         value="{{ old('code', $studyProgram->code ?? '') }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="short_name">Singkatan Program Studi</label>
+                    <input type="text" name="short_name" class="form-control" id="short_name" placeholder="Misal: SI"
+                        value="{{ old('short_name', $studyProgram->short_name ?? '') }}" required>
                 </div>
 
                 <div class="form-group">
